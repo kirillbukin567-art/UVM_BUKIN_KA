@@ -44,3 +44,7 @@ class ExecutionTests(unittest.TestCase):
         for code in (b"\xff", b"\x30", bytes.fromhex("300000ff")):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 Machine(code).run()
+
+    def test_shift(self):
+        cells = run_example("shift", 100, 102)
+        self.assertEqual(cells, [(100, 40), (101, 2147483648), (102, 0)])

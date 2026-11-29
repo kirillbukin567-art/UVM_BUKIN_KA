@@ -4,6 +4,8 @@ from .isa import Instruction, Op
 
 OPCODE_MASK = (1 << OPCODE_BITS) - 1
 OPERATIONS = {op.opcode: op for op in Op}
+WORD_BITS = 32
+WORD_MASK = (1 << WORD_BITS) - 1
 ADDRESS_LIMIT = 1 << Op.STORE.bits
 
 
@@ -56,8 +58,12 @@ class Machine:
             self.acc = self.read(self.acc + value)
         elif op is Op.STORE:
             self.memory[value] = self.acc
-        else:
-            raise ValueError("команда АЛУ пока не реализована")
+        elif op is Op.SHIFT:
+            original = self.read(value)
+            result = 0
+            if self.acc < WORD_BITS:
+                result = (original << self.acc) & WORD_MASK
+            self.memory[value] = result
 
     def run(self):
         """Исполнять команды до конца загруженной программы."""

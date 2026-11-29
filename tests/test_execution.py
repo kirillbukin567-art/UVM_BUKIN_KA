@@ -48,3 +48,21 @@ class ExecutionTests(unittest.TestCase):
     def test_shift(self):
         cells = run_example("shift", 100, 102)
         self.assertEqual(cells, [(100, 40), (101, 2147483648), (102, 0)])
+
+    def test_vectors(self):
+        cases = (
+            ("vector_basic",
+             [1, 2, 3, 4, 5, 6, 7],
+             [1, 4, 12, 32, 20, 12, 7]),
+            ("vector_mixed",
+             [0, 9, 12, 1, 17, 255, 8],
+             [0, 9, 48, 128, 34, 2040, 128]),
+            ("vector_limits",
+             [1, 1, 3, 2, 5, 0, 7],
+             [2147483648, 0, 3221225472, 0, 0, 0, 28]),
+        )
+        for name, first, result in cases:
+            with self.subTest(program=name):
+                cells = dict(run_example(name, 500, 516))
+                self.assertEqual([cells[i] for i in range(500, 507)], first)
+                self.assertEqual([cells[i] for i in range(510, 517)], result)

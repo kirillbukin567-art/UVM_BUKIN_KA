@@ -4,7 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as etree
 
 from src.machine import Machine
 
@@ -25,7 +25,7 @@ def run_example(name, first, last):
                 [sys.executable, "-m", f"src.{module}", *args],
                 cwd=ROOT, check=True, capture_output=True,
             )
-        root = ET.parse(dump).getroot()
+        root = etree.parse(dump).getroot()
         return [(int(c.attrib["address"]), int(c.text)) for c in root]
 
 

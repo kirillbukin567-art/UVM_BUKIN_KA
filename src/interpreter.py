@@ -1,18 +1,18 @@
 """Исполнение программы УВМ и сохранение диапазона памяти в XML."""
 import argparse
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as etree
 
 from .machine import Machine, check_address
 
 
 def dump(machine, path, first, last):
     """Записать адрес и значение каждой ячейки включительного диапазона."""
-    root = ET.Element("memory", start=str(first), end=str(last))
+    root = etree.Element("memory", start=str(first), end=str(last))
     for address in range(first, last + 1):
-        cell = ET.SubElement(root, "cell", address=str(address))
+        cell = etree.SubElement(root, "cell", address=str(address))
         cell.text = str(machine.read(address))
-    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    etree.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
 def main():
